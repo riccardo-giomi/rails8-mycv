@@ -61,6 +61,15 @@
 
   <%= page_break(@cv, "after_intro_text") %>
 
+  <% if cv.portfolio_text.present? %>
+    <div class="portfolio mt-2 p-1 pl-2 border-2 border-gray-400 rounded-lg">
+      <h2 class="font-bold text-2xl"><%= cv.portfolio_label %></h2>
+      <div class="my-2"><%= simple_format cv.portfolio_text, class: "mb-3" %></div>
+    </div>
+
+    <%= page_break(@cv, "after_portfolio") %>
+  <% end %>
+
   <div class="experiences mt-2 p-1 pl-2 border-2 border-gray-400 rounded-lg">
     <h2 class="font-bold text-2xl"><%= cv.work_experience_label %></h2>
 

@@ -23,6 +23,16 @@ class CvsControllerTest < ActionDispatch::IntegrationTest
     assert_response :success
   end
 
+  test "show renders the portfolio section only when it has text" do
+    get cv_url(@cv)
+    assert_select ".portfolio", count: 0
+
+    @cv.update!(portfolio_label: "Selected work", portfolio_text: "A project worth showing")
+    get cv_url(@cv)
+    assert_select ".portfolio h2", text: "Selected work"
+    assert_select ".portfolio", text: /A project worth showing/
+  end
+
   test "should allow download of a CV as JSON (nullifying ids)" do
     get cv_url(@cv, format: :json)
 

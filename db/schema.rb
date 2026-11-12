@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_01_31_100018) do
+ActiveRecord::Schema[8.1].define(version: 2026_11_12_100000) do
   create_table "action_text_rich_texts", force: :cascade do |t|
     t.text "body"
     t.datetime "created_at", null: false
@@ -82,6 +82,8 @@ ActiveRecord::Schema[8.1].define(version: 2026_01_31_100018) do
     t.string "languages_label", default: "Languages"
     t.string "name"
     t.string "notes"
+    t.string "portfolio_label", default: "Selected work"
+    t.text "portfolio_text"
     t.datetime "updated_at", null: false
     t.string "work_experience_continued_label", default: "Work Experience (continued)"
     t.string "work_experience_continues_label", default: "(Continued in the next page)"

@@ -7,6 +7,18 @@ class CvTest < ActiveSupport::TestCase
     assert cv.valid?
   end
 
+  test "the portfolio section is empty by default and survives a copy" do
+    cv = cvs(:one)
+    assert cv.portfolio_text.blank?
+
+    cv.update!(portfolio_label: "Selected work", portfolio_text: "home-office - a Rails app")
+    copy = cv.build_copy
+    copy.save!
+
+    assert_equal "Selected work", copy.portfolio_label
+    assert_equal "home-office - a Rails app", copy.portfolio_text
+  end
+
   test "can attach and read back a photo" do
     cv = cvs(:one)
 

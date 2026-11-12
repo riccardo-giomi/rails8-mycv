@@ -106,6 +106,8 @@ class CvsController < ApplicationController
         :education_label,
         :languages_label,
         :intro_text_label,
+        :portfolio_label,
+        :portfolio_text,
         :work_experience_label,
         :work_experience_continues_label,
         :work_experience_continued_label,

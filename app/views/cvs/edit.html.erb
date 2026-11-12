@@ -265,6 +265,19 @@
             <span class="italic font-medium">Insert Page Break Here</span>
           </div>
 
+          <div class="portfolio mt-2 p-1 border-2 border-gray-400 rounded-lg">
+            <%= form.text_field :portfolio_label, class: "custom-input-field p-1 font-bold text-lg md:text-xl md:text-2xl", placeholder: "Change/translate label"%>
+
+            <div class="mt-2">
+              <%= form.text_area :portfolio_text, class: "input-field h-auto", rows: 5, placeholder: "Leave empty to omit this section" %>
+            </div>
+          </div>
+
+          <div class="mt-2 border-2 border-dotted border-gray-400 p-2 flex gap-2">
+            <%= page_break_checkbox(@cv, "after_portfolio", class: "checkbox") %>
+            <span class="italic font-medium">Insert Page Break Here</span>
+          </div>
+
           <div class="experiences mt-2 p-1 border-2 border-gray-400 rounded-lg">
             <div class="mt-1 md:mt-0 md:flex md:gap-2 md:place-items-center">
               <%= form.text_field :work_experience_label, class: "custom-input-field w-full p-1 font-bold text-lg md:text-xl md:text-2xl", placeholder: "Change/translate label"%>
