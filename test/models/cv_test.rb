@@ -19,6 +19,17 @@ class CvTest < ActiveSupport::TestCase
     assert_equal "home-office - a Rails app", copy.portfolio_text
   end
 
+  test "the footer is empty by default and survives a copy" do
+    cv = cvs(:one)
+    assert cv.footer_text.blank?
+
+    cv.update!(footer_text: "Autorizzo il trattamento dei miei dati personali.")
+    copy = cv.build_copy
+    copy.save!
+
+    assert_equal "Autorizzo il trattamento dei miei dati personali.", copy.footer_text
+  end
+
   test "can attach and read back a photo" do
     cv = cvs(:one)
 

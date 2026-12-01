@@ -310,6 +310,11 @@
         </div>
       </div>
 
+      <div class="footer mt-2 p-1 border-2 border-gray-400 rounded-lg">
+        <%= form.label :footer_text, "Footer (e.g. the GDPR consent line for Italian CVs)", class: "small-label" %>
+        <%= form.text_area :footer_text, class: "input-field h-auto", rows: 2, placeholder: "Leave empty to omit the footer" %>
+      </div>
+
       <div class="flex mt-2"><%= form.submit "Save", class: "nojs-control button button-green mx-auto" %></div>
     </div>
 

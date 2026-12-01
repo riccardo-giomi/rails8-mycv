@@ -107,4 +107,10 @@
 
     <% end %>
   </div>
+
+  <% if cv.footer_text.present? %>
+    <div class="footer mt-4 px-2 text-sm italic text-gray-500 break-inside-avoid-page">
+      <%= simple_format cv.footer_text %>
+    </div>
+  <% end %>
 <% end %>

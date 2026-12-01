@@ -33,6 +33,15 @@ class CvsControllerTest < ActionDispatch::IntegrationTest
     assert_select ".portfolio", text: /A project worth showing/
   end
 
+  test "show renders the footer only when it has text" do
+    get cv_url(@cv)
+    assert_select ".footer", count: 0
+
+    @cv.update!(footer_text: "Autorizzo il trattamento dei miei dati personali.")
+    get cv_url(@cv)
+    assert_select ".footer", text: /Autorizzo il trattamento/
+  end
+
   test "should allow download of a CV as JSON (nullifying ids)" do
     get cv_url(@cv, format: :json)
 
