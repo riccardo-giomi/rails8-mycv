@@ -88,3 +88,5 @@ trix-editor.trix-content {
 .trix-content {
   @apply print:border-none print:shadow-none;
 }
+
+html { @apply print:text-[15px]; }
